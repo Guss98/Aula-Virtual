@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&display=swap');
+@import url('https://fontlibrary.org//face/alte-haas-grotesk');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&display=swap');
+
+
+:root {
+  --primary-green: #183029;
+  --secondary-green: #a5d6a7;
+  --accent-gold: #ffc107;
+  --neutral-light: #f9f9f9;
+  --neutral-dark: #333;
+  --font-primary: 'Alte Haas GroteskRegular', Arial, sans-serif;
+  --font-secondary: 'Inter', Arial, serif;
+  --font-italic: 'Libre Baskerville', serif;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+/* Panel lateral (desktop) */
+.dashboard-menu {
+  width: 220px;
+  background: #24292f;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+  transition: width 0.2s;
+}
+
+/* Header y botones menú */
+.menu-header {
+  padding: 24px 16px 16px 16px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: var(--font-primary);
+  border-bottom: 1px solid #373e47;
+}
+.menu-btn {
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  color: #fff;
+  text-align: left;
+  font-size: 1.09rem;
+  font-weight: 500;
+  font-family: var(--font-secondary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.menu-btn:hover, .menu-btn.active {
+  background: var(--primary-green);
+}
+.menu-icon {
+  font-size: 1.3rem;
+}
+
+/* Contenido principal */
+.dashboard-content {
+  flex: 1;
+  padding: 40px 40px 40px 40px;
+  min-width: 0;
+}
+.dashboard-title {
+  margin-bottom: 24px;
+  color: #20232a;
+  font-size: 2rem;
+  font-family: var(--font-primary);
+  letter-spacing: 0.5px;
+}
+.panel-content {
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 24px;
+  min-height: 400px;
+  box-shadow: 0 4px 24px 0 rgba(36,41,47,0.07);
+}
+
+.card {
+  border: 1px solid #eee;
+  background: #fafbfc;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  padding: 18px 14px;
+  box-shadow: 0 2px 8px 0 rgba(36,41,47,0.03);
+}
+.noticia-card {
+  border: 1px solid var(--primary-green);
+  background: #f8fafb;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  padding: 14px;
+  box-shadow: 0 2px 10px 0 rgba(36,41,47,0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 400px;
+}
+.noticias-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.btn-create-feria, .btn-secondary, .btn-danger {
+  border: none;
+  padding: 9px 17px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-secondary);
+  cursor: pointer;
+  margin-right: 8px;
+}
+.btn-create-feria {
+  background: var(--primary-green);
+  color: #fff;
+}
+.btn-create-feria:hover {
+  background: #005bb5;
+}
+.btn-secondary {
+  background: var(--primary-green);
+  color: #fff;
+}
+.btn-secondary:hover {
+  background: #e1e4e8;
+}
+.btn-danger {
+  background: #ff6363;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #c82333;
+}
+.input-feria {
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 18px;
+  width: 100%;
+  max-width: 350px;
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+
+/* Para tablets: reduce paddings y menu lateral */
+/* Responsive ajustes generales */
+
+@media (max-width: 900px) {
+  .dashboard-menu {
+    width: 60px;
+    min-width: 60px;
+  }
+
+  .menu-header {
+    font-size: 1rem;
+    padding: 10px 0;
+    text-align: center;
+  }
+
+  .menu-btn {
+    padding: 14px 0;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .menu-btn span:not(.menu-icon) {
+    display: none;
+  }
+
+  .dashboard-content {
+    padding: 24px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .dashboard-menu {
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 0;
+  }
+
+  .menu-btn {
+    flex: 0 0 auto;
+    padding: 14px 12px;
+    height: auto;
+    font-size: 1.25rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .menu-btn.active {
+    background: transparent;
+    border-bottom: 2px solid var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .dashboard-content {
+    padding: 20px 12px;
+  }
+
+  .panel-content {
+    padding: 20px 16px;
+  }
+}
+
+
